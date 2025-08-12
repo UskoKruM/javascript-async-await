@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Async - Await</title>
+        <!-- Icon -->
+        <link rel="shortcut icon" href="logo.png" />
+    </head>
+    <body>
+        <script>
+            const asynchronousTask = (name, time, color) => {
+                return new Promise((resolve) => {
+                    setTimeout(() => {
+                        console.log(`%c✅ ${name} completada en ${time}ms`, `color:${color}; font-weight:bold;`);
+                        resolve({ name, time });
+                    }, time);
+                });
+            };
+
+            const executeSequential = async () => {
+                console.log("%c🚀 SECUENCIAL", "background:#222;color:#fff;padding:2px 6px;border-radius:4px;");
+                console.time("⏱ Total (Secuencial)");
+                const result1 = await asynchronousTask("Tarea 1", 1000, "#00bcd4");
+                const result2 = await asynchronousTask("Tarea 2", 2000, "#8bc34a");
+                const result3 = await asynchronousTask("Tarea 3", 1500, "#ff9800");
+                console.timeEnd("⏱ Total (Secuencial)");
+                console.log("%cResultados (Secuencial):", "color:#9c27b0;font-weight:bold;", [result1, result2, result3], "\n");
+            };
+
+            const executeParallel = async () => {
+                console.log("%c🚀 PARALELO", "background:#222;color:#fff;padding:2px 6px;border-radius:4px;");
+                console.time("⏱ Total (Paralelo)");
+                const results = await Promise.all([asynchronousTask("Tarea 1", 1000, "#00bcd4"), asynchronousTask("Tarea 2", 2000, "#8bc34a"), asynchronousTask("Tarea 3", 1500, "#ff9800")]);
+                console.timeEnd("⏱ Total (Paralelo)");
+                console.log("%cResultados (Paralelo):", "color:#9c27b0;font-weight:bold;", results, "\n");
+            };
+
+            (async () => {
+                await executeSequential();
+                await executeParallel();
+            })();
+        </script>
+    </body>
+</html>
